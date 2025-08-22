@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Pontuação</title>
+</head>
+<body>
+    <h1>Pontuação do Jogo</h1>
+    <p id="mensagem">Você ainda não jogou.</p>
+    <button id="botao" onclick="verificarPontuacao()">Jogar</button>
+    <p id="mensagem2"></p>
+
+    <script>
+        let tentativas = 3;
+
+        function verificarPontuacao() {
+            let pontos = Math.floor(Math.random() * 20);
+            const botao = document.getElementById("botao")
+            document.getElementById("mensagem2").innerText = pontos;
+            if (pontos >= 10) {
+                document.getElementById("mensagem").innerText = "Parabéns! Você venceu!"
+            }
+            else{
+                tentativas--;
+
+                if(tentativas > 0) {
+                    document.getElementById("mensagem").innerText = `Você perdeu! Tentativas restantes: ${tentativas}`;
+                }
+                else {
+                    botao.disabled = true;
+                    document.getElementById("mensagem").innerText = "Game Over!";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
